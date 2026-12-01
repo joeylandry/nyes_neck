@@ -19,8 +19,7 @@
  * out here open on their brightest color automatically.
  */
 export const COVER_COLORS: Record<string, string> = {
-  // Beanies (the Classic Beanie, Classic Pom-Pom and Retro Beanie are favorites)
-  "15589598626077": "Cypress", // Classic Fisherman Beanie: olive, warm next to the red Classic Beanie
+  // Beanies (the Classic Beanie, Classic Pom-Pom, Retro Beanie and Classic Fisherman Beanie are favorites)
   "15589593776413": "White", // Classic Navy Logo Beanie: crisp white sets off the navy sailboat
   "15589601968413": "Ecru", // Classic Navy Logo Fisherman Beanie: cream, so it doesn't repeat the gold
   "15589549441309": "Heather Grey", // Retro Pom-Pom Beanie: only comes in black and grays; lightest shows the burgee

@@ -52,3 +52,26 @@ export function groupByProductType(products: Product[]): CollectionSection[] {
     { key: UNGROUPED_SECTION_KEY, label: "More from the collection", products: singles.flatMap((section) => section.products) },
   ];
 }
+
+const isBeanie = (product: Product) => /\bbeanies?\b/i.test(product.name);
+
+/**
+ * Puts beanies at the top of their product type (Hats), in name order, for
+ * the cold months. Every other product keeps its place: the beanies only
+ * trade slots with the other products of their own type.
+ */
+export function beaniesFirst(products: Product[]): Product[] {
+  const beanieTypes = new Set(products.filter(isBeanie).map((product) => product.category));
+  if (!beanieTypes.size) return products;
+  const result = [...products];
+  for (const type of beanieTypes) {
+    const slots = products.flatMap((product, index) => product.category === type ? [index] : []);
+    const ofType = slots.map((index) => products[index]);
+    const ordered = [
+      ...ofType.filter(isBeanie).sort((a, b) => a.name.localeCompare(b.name)),
+      ...ofType.filter((product) => !isBeanie(product)),
+    ];
+    slots.forEach((slot, index) => { result[slot] = ordered[index]; });
+  }
+  return result;
+}

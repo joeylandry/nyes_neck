@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { groupByProductType, OTHER_FAMILY_LABEL, UNGROUPED_SECTION_KEY } from "../src/lib/collectionSections.ts";
+import { beaniesFirst, groupByProductType, OTHER_FAMILY_LABEL, UNGROUPED_SECTION_KEY } from "../src/lib/collectionSections.ts";
 
 const item = (id, categoryLabel) => ({ id, categoryLabel });
 
@@ -57,4 +57,24 @@ test("a lone single-product type keeps its own heading", () => {
   const sections = groupByProductType([item("a", "T-shirts"), item("b", "T-shirts"), item("c", "Hats")]);
 
   assert.deepEqual(sections.map((section) => section.label), ["T-shirts", "Hats"]);
+});
+
+test("beanies move to the top of the hats without moving anything else", () => {
+  const p = (name, category) => ({ id: name, name, category });
+  const products = [
+    p("Classic Coastal Washed Cap", "hats"),
+    p("Classic hoodie", "hoodies"),
+    p("Retro Pom-Pom Beanie", "hats"),
+    p("Classic baseball cap", "hats"),
+    p("Classic Beanie", "hats"),
+    p("Retro hoodie", "hoodies"),
+  ];
+  assert.deepEqual(beaniesFirst(products).map((product) => product.name), [
+    "Classic Beanie",
+    "Classic hoodie",
+    "Retro Pom-Pom Beanie",
+    "Classic Coastal Washed Cap",
+    "Classic baseball cap",
+    "Retro hoodie",
+  ]);
 });

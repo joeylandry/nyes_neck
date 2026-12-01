@@ -1,70 +1,72 @@
 /**
  * The color each product opens on in the shop, on category pages and on its
- * own product page, by Shopify product ID. Picked so the grid reads as a mix of
- * Cape Cod colors (harbor blues, sea greens, reds, sunset warms) rather than a
- * wall of black and gray. Use the color's name exactly as it appears in the
- * store.
+ * own product page, by Shopify product ID. Use the color's name exactly as it
+ * appears in the store.
  *
- * The homepage "Our Favorites" grid is not affected: it keeps the colors in
- * FAVORITE_START_COLORS (src/data/favoritePicks.ts). Products left out here
- * open on their brightest color automatically (see getProductDefaultColor).
+ * Picked by looking at every mockup, not by name:
+ * - Classic pieces carry a white sailboat, so they open on a mid-tone color
+ *   the white stitching stands out on (Flo Blue, Watermelon, Heather Mauve).
+ * - Retro pieces carry the navy-and-red burgee, which pops on light colors
+ *   (White, Butter, Ivory, Chambray, Chalky Mint).
+ * - Neighbors in the same section get different colors.
+ * - Black, charcoal and gray are only used when a product comes in nothing
+ *   else. Columbia jackets, vests and shirts only come in black, navy or
+ *   charcoal, so they open on Columbia's lighter, slate-like Collegiate Navy.
+ *
+ * Products in Our Favorites are left out on purpose: they open on their
+ * favorites color (FAVORITE_START_COLORS in src/data/favoritePicks.ts)
+ * everywhere, so they look the same in every part of the shop. Products left
+ * out here open on their brightest color automatically.
  */
 export const COVER_COLORS: Record<string, string> = {
-  // Beanies
-  "15589535285533": "Red", // Classic Beanie
-  "15589545312541": "Navy", // Classic Pom-Pom Beanie
-  "15589539053853": "White", // Retro Beanie
-  "15589549441309": "Heather Grey", // Retro Pom-Pom Beanie (only comes in black and grays)
+  // Beanies (the Classic Beanie, Classic Pom-Pom and Retro Beanie are favorites)
+  "15589598626077": "Cypress", // Classic Fisherman Beanie: olive, warm next to the red Classic Beanie
+  "15589593776413": "Gold", // Classic Navy Logo Beanie: navy sailboat on gold reads nautical
+  "15589601968413": "Ecru", // Classic Navy Logo Fisherman Beanie: cream, so it doesn't repeat the gold
+  "15589549441309": "Heather Grey", // Retro Pom-Pom Beanie: only comes in black and grays; lightest shows the burgee
 
   // Hats
-  "15420297019677": "Sage", // Classic Columbia booney hat
-  "15420265070877": "Royal Blue", // Classic Under Armour dad hat
+  "15420297019677": "Sage", // Classic Columbia booney hat: khaki, the outdoorsy one
+  "15420265070877": "Red", // Classic Under Armour dad hat: bright red with the white sailboat
 
   // Tees
-  "15405137330461": "Blue Jean", // Classic Spirit Tee
-  "15420508438813": "Violet", // Classic heavyweight long-sleeve shirt
-  "15420527870237": "Pepper", // Classic Women's heavyweight tee (only black or pepper)
-  "15420394078493": "Crunchberry", // Classic youth heavyweight tee
-  "15420377792797": "Watermelon", // Classic pocket t-shirt
-  "15420226502941": "Navy", // Classic Under Armour athletic t-shirt (only black or navy)
-  "15420186263837": "Turquoise", // Classic Women's relaxed v-neck t-shirt
-  "10416919544093": "Berry", // Women's relaxed v-neck t-shirt
-  "10388806795549": "White", // Under Armour athletic t-shirt
-  "10388732510493": "Butter", // Retro pocket t-shirt
-  "10388727890205": "Island Reef", // Retro youth heavyweight tee
+  "15420377792797": "Watermelon", // Classic pocket t-shirt: summery coral
+  "15420394078493": "Violet", // Classic youth heavyweight tee: soft lavender, the sailboat still shows
+  "15420186263837": "Heather Mauve", // Classic Women's relaxed v-neck: dusty rose, softer than Berry
+  "15420527870237": "Pepper", // Classic Women's heavyweight tee: only black or pepper
+  "15420226502941": "Navy", // Classic Under Armour athletic t-shirt: only black or navy
+  "10388732510493": "Butter", // Retro pocket t-shirt: the burgee pops on yellow
+  "10388727890205": "Chambray", // Retro youth heavyweight tee: pale sky blue
+  "10416919544093": "Turquoise", // Women's relaxed v-neck: bright, the burgee stands out
+  "10388688077085": "Orchid", // Women's heavyweight retro tee: light lilac
   "10388708098333": "Light Green", // Retro heavyweight long-sleeve shirt
-  "10388688077085": "Orchid", // Women's heavyweight retro tee
+  "10388806795549": "White", // Under Armour athletic t-shirt: crisp white with the burgee
 
   // Sweatshirts and hoodies
-  "15420548153629": "Flo Blue", // Classic quarter-zip sweatshirt
-  "15420443951389": "Blue Jean", // Classic youth lightweight hoodie
-  "15405152436509": "G. Dyed Blush", // Classic embroidered hoodie
-  "10388719337757": "Chalky Mint", // Retro youth lightweight hoodie
-  "10388715045149": "Yam", // Retro fleece crewneck sweatshirt
-  "10386510840093": "Seafoam", // Retro sweatshirt
+  "15420548153629": "Flo Blue", // Classic quarter-zip sweatshirt: bright periwinkle
+  "15420443951389": "Crimson", // Classic youth lightweight hoodie: washed red
+  "10388719337757": "Chalky Mint", // Retro youth lightweight hoodie: the burgee pops on mint
+  "10388715045149": "Peachy", // Retro fleece crewneck sweatshirt: soft peach
+  "10386510840093": "Seafoam", // Retro sweatshirt: sea green
   "10316076482845": "Bubble Pink", // Women's organic mid-weight hoodie
-  "10388803911965": "Grey", // Under Armour retro hoodie (only black or grey)
+  "15420674539805": "French Navy", // Classic Women's organic mid-weight hoodie: only color
+  "10388803911965": "Grey", // Under Armour retro hoodie: only black or grey
 
   // Polos and button-downs
-  "15420360622365": "Collegiate Royal", // Classic Adidas sport polo
-  "15420359147805": "Collegiate Royal Melange", // Classic adidas polo
-  "10388751745309": "Collegiate Royal Melange", // adidas retro polo
-  "10388747354397": "White", // Adidas retro sport polo
-  "15420651962653": "Forest Green", // Classic Under Armour men's polo
+  "15420360622365": "Collegiate Royal", // Classic Adidas sport polo: vivid royal blue
+  "15420359147805": "Collegiate Royal Melange", // Classic adidas polo: lighter heathered blue
+  "10388747354397": "White", // Adidas retro sport polo: clean white with the burgee
   "15420285747485": "Forest Green", // Classic Under Armour women's polo
   "10388796473629": "White", // Under Armour retro women's polo
-  "10316107022621": "Forest Green", // Retro Under Armour men's polo
-  "15420340797725": "Collegiate Navy", // Classic Men's Columbia short sleeve button shirt
-  "10388764393757": "Collegiate Navy", // Men's retro Columbia short sleeve button shirt
+  "15420340797725": "Collegiate Navy", // Classic Men's Columbia button shirt: only black or navy
+  "10388764393757": "Collegiate Navy", // Men's retro Columbia button shirt: only black or navy
 
   // Outerwear
-  "15420594487581": "Collegiate Navy", // Classic Men's Columbia Jacket
-  "15420363276573": "Collegiate Navy", // Classic quarter zip pullover
-  "10388742078749": "Collegiate Navy", // Retro quarter zip pullover
-  "15420330377501": "Collegiate Navy", // Classic Columbia fleece jacket
-  "10388782743837": "Collegiate Navy", // Retro Columbia fleece jacket
-  "10388784808221": "Collegiate Navy", // Men's retro Columbia fleece vest
+  "10388742078749": "White", // Retro quarter zip pullover: white sets off the burgee
+  "15420330377501": "Collegiate Navy", // Classic Columbia fleece jacket: black, navy or charcoal only
+  "10388782743837": "Collegiate Navy", // Retro Columbia fleece jacket: black, navy or charcoal only
+  "10388784808221": "Collegiate Navy", // Men's retro Columbia fleece vest: black, navy or charcoal only
 
   // Drinkware
-  "10414777925917": "Mint Green", // Copper Vacuum Insulated Bottle
+  "10414777925917": "Mint Green", // Copper Vacuum Insulated Bottle: the burgee pops on mint
 };

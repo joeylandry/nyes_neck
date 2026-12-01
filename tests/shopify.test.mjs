@@ -201,11 +201,11 @@ test("products without a hand-picked cover open on a real color, not black or gr
 test("hand-picked cover colors win, and fall back when that color cannot be shown", () => {
   const colors = ["Black", "Navy", "Red", "Spruce", "Heather Grey"];
   const beanie = (soldOut = []) => ({
-    id: "15589535285533", // Classic Beanie, covered in Spruce
+    id: "15589535285533", // Classic Beanie, covered in Red
     colors,
     images: colors.map((color) => ({ id: color, src: `https://shopify.test/cuffed-beanie-${color.toLowerCase().replace(/\W+/g, "-")}-front.png`, alt: "", role: color === "Black" ? "main" : "gallery", colors: [color] })),
     variants: colors.map((color) => ({ id: color, color, available: !soldOut.includes(color) })),
   });
-  assert.equal(getProductDefaultColor(beanie()), "Spruce");
-  assert.equal(getProductDefaultColor(beanie(["Spruce"])), "Red");
+  assert.equal(getProductDefaultColor(beanie()), "Red");
+  assert.equal(getProductDefaultColor(beanie(["Red"])), "Spruce");
 });

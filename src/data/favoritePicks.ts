@@ -11,6 +11,11 @@ export const FAVORITE_PRODUCT_IDS: string[] = [
   "15420370288925", // Classic Coastal Washed Cap
   "15420594487581", // Classic Men's Columbia Jacket
 
+  // Beanies for the cold months.
+  "15589535285533", // Classic Beanie
+  "15589545312541", // Classic Pom-Pom Beanie
+  "15589539053853", // Retro Beanie
+
   "15420481503517", // Classic hoodie
   "15420651962653", // Classic Under Armour men's polo
   "10373027660061", // Retro crewneck sweatshirt
@@ -49,6 +54,9 @@ export const FAVORITE_PRODUCT_IDS: string[] = [
  */
 export const FAVORITE_START_COLORS: Record<string, string> = {
   "15405137330461": "Navy", // Classic Spirit Tee
+  "15589535285533": "Red", // Classic Beanie
+  "15589545312541": "Navy", // Classic Pom-Pom Beanie
+  "15589539053853": "White", // Retro Beanie
   "15420626960669": "Crimson", // Classic crewneck sweatshirt
   "15420370288925": "Blue Jean", // Classic Coastal Washed Cap
   "15420594487581": "Black", // Classic Men's Columbia Jacket

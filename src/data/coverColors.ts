@@ -11,8 +11,8 @@
  */
 export const COVER_COLORS: Record<string, string> = {
   // Beanies
-  "15589535285533": "Spruce", // Classic Beanie
-  "15589545312541": "Red", // Classic Pom-Pom Beanie
+  "15589535285533": "Red", // Classic Beanie
+  "15589545312541": "Navy", // Classic Pom-Pom Beanie
   "15589539053853": "White", // Retro Beanie
   "15589549441309": "Heather Grey", // Retro Pom-Pom Beanie (only comes in black and grays)
 

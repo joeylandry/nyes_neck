@@ -1,4 +1,6 @@
+import { COVER_COLORS } from "@/data/coverColors";
 import { FAVORITE_START_COLORS } from "@/data/favoritePicks";
+import { colorFamily, type ColorFamily } from "@/lib/favoriteColors";
 import { PERSON_PHOTO_FILES } from "@/data/personPhotos";
 import type { Product, ProductImage, ProductImageView } from "@/types/product";
 
@@ -100,20 +102,37 @@ export function orderFrontViewsFirst(allImages: ProductImage[]): ProductImage[] 
   });
 }
 
-export function getProductDefaultColor(product: Pick<Product, "colors" | "images" | "variants"> & Partial<Pick<Product, "id" | "externalId">>) {
-  // A hand-picked cover color wins when it has a photo and can be bought.
-  const chosen = (product.id && FAVORITE_START_COLORS[product.id]) || (product.externalId && FAVORITE_START_COLORS[product.externalId]);
-  const cover = chosen ? product.colors.find((color) => color.toLowerCase() === chosen.trim().toLowerCase()) : undefined;
-  if (cover && product.images.some((image) => image.colors?.includes(cover)) &&
-    (!product.variants.length || product.variants.some((variant) => variant.color === cover && variant.available))) {
-    return cover;
-  }
+// Black, gray and other muted shades make a grid look like a wall of dark
+// shirts, so a product only opens on one when it comes in nothing brighter.
+const COVER_PENALTY: Partial<Record<ColorFamily | "other", number>> = { dark: 10, gray: 6, other: 2, brown: 2 };
+const isDeepShade = (color: string) => /\b(?:navy|midnight|charcoal)\b/i.test(color);
 
-  const primaryImage = product.images.find((image) => image.role === "main") ?? product.images[0];
-  const primaryColor = primaryImage?.colors?.find((color) => product.colors.includes(color));
+export function getProductDefaultColor(product: Pick<Product, "colors" | "images" | "variants"> & Partial<Pick<Product, "id" | "externalId">>) {
   const purchasable = (color: string) => !product.variants.length || product.variants.some((variant) => variant.color === color && variant.available);
   // Open on a color that has a photo of the product by itself, when there is one.
   const hasProductOnlyPhoto = (color: string) => product.images.some((image) => image.colors?.includes(color) && !isPersonPhoto(image));
+  const showable = (color: string) => hasProductOnlyPhoto(color) && purchasable(color);
+
+  // A hand-picked cover color wins when it has a photo and can be bought.
+  const pickFrom = (choices: Record<string, string>) => {
+    const chosen = (product.id && choices[product.id]) || (product.externalId && choices[product.externalId]);
+    const cover = chosen ? product.colors.find((color) => color.toLowerCase() === chosen.trim().toLowerCase()) : undefined;
+    return cover && showable(cover) ? cover : undefined;
+  };
+  const cover = pickFrom(COVER_COLORS) ?? pickFrom(FAVORITE_START_COLORS);
+  if (cover) return cover;
+
+  // Otherwise open on the product's most colorful option, keeping its own
+  // listing order among equally bright colors.
+  const ranked = product.colors.filter(showable).map((color, index) => {
+    const code = product.variants.find((variant) => variant.color === color && variant.colorCode)?.colorCode;
+    const family = colorFamily(color, code) ?? "other";
+    return { color, score: (COVER_PENALTY[family] ?? 0) + (isDeepShade(color) ? 3 : 0) + index * 0.01 };
+  }).sort((a, b) => a.score - b.score);
+  if (ranked.length) return ranked[0].color;
+
+  const primaryImage = product.images.find((image) => image.role === "main") ?? product.images[0];
+  const primaryColor = primaryImage?.colors?.find((color) => product.colors.includes(color));
   if (primaryColor && purchasable(primaryColor) && (hasProductOnlyPhoto(primaryColor) || !product.colors.some(hasProductOnlyPhoto))) {
     return primaryColor;
   }

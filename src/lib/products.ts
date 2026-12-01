@@ -235,7 +235,16 @@ async function fetchSanityProducts(): Promise<Product[] | null> {
 export async function getProducts(): Promise<Product[]> {
   // Hidden SKUs and Shopify sold-out state are applied here, after every data
   // source, so no page, picker, or cart action can reach a hidden variant.
-  return (await loadProducts()).map(applyVariantAvailability).map(withDecoration);
+  return (await loadProducts()).map(applyVariantAvailability).map(withDecoration).map(withShortName);
+}
+
+/**
+ * Every card already says "Nyes Neck", so a product titled "Nyes Neck Classic
+ * Beanie" is shown as "Classic Beanie", in line with the rest of the catalog.
+ */
+function withShortName(product: Product): Product {
+  const name = product.name.replace(/^nyes\s+neck\s+/i, "").trim();
+  return name && name !== product.name ? { ...product, name: name.charAt(0).toUpperCase() + name.slice(1) } : product;
 }
 
 function withDecoration(product: Product): Product {

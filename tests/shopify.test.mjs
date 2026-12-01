@@ -185,3 +185,27 @@ test("brands are found in Printful catalog names when the brand field is empty",
   assert.equal(inferManufacturer("Classic Dad Hat | Yupoong 6245CM"), "Yupoong");
   assert.equal(inferManufacturer("Wine glass"), undefined);
 });
+
+test("products without a hand-picked cover open on a real color, not black or gray", () => {
+  const product = (colors, main) => ({
+    colors,
+    images: colors.map((color) => ({ id: color, src: `https://shopify.test/tee-${color.toLowerCase().replace(/\W+/g, "-")}-front.png`, alt: "", role: color === main ? "main" : "gallery", colors: [color] })),
+    variants: colors.map((color) => ({ id: color, color, size: "S", available: true })),
+  });
+  assert.equal(getProductDefaultColor(product(["Black", "Pepper", "Grey", "Crimson", "Blue Jean"], "Black")), "Crimson");
+  assert.equal(getProductDefaultColor(product(["Black", "Collegiate Navy", "Charcoal Heather"], "Black")), "Collegiate Navy");
+  assert.equal(getProductDefaultColor(product(["Black", "Heather Grey"], "Black")), "Heather Grey");
+  assert.equal(getProductDefaultColor(product(["Black"], "Black")), "Black");
+});
+
+test("hand-picked cover colors win, and fall back when that color cannot be shown", () => {
+  const colors = ["Black", "Navy", "Red", "Spruce", "Heather Grey"];
+  const beanie = (soldOut = []) => ({
+    id: "15589535285533", // Classic Beanie, covered in Spruce
+    colors,
+    images: colors.map((color) => ({ id: color, src: `https://shopify.test/cuffed-beanie-${color.toLowerCase().replace(/\W+/g, "-")}-front.png`, alt: "", role: color === "Black" ? "main" : "gallery", colors: [color] })),
+    variants: colors.map((color) => ({ id: color, color, available: !soldOut.includes(color) })),
+  });
+  assert.equal(getProductDefaultColor(beanie()), "Spruce");
+  assert.equal(getProductDefaultColor(beanie(["Spruce"])), "Red");
+});

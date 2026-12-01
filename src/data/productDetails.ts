@@ -10,6 +10,10 @@ export type ProductDetails = { title: string; decoration: ProductDecoration; bra
  * shoppers.
  */
 export const productDetails: Record<string, ProductDetails> = {
+  "15589549441309": { title: "Nyes Neck Retro Pom-Pom Beanie", decoration: "Embroidered", brand: "Sportsman", model: "SP15" },
+  "15589545312541": { title: "Nyes Neck Classic Pom-Pom Beanie", decoration: "Embroidered", brand: "Sportsman", model: "SP15" },
+  "15589539053853": { title: "Nyes Neck Retro Beanie", decoration: "Embroidered", brand: "Yupoong", model: "1501KC" },
+  "15589535285533": { title: "Nyes Neck Classic Beanie", decoration: "Embroidered", brand: "Yupoong", model: "1501KC" },
   "15420674539805": { title: "Classic Women's organic mid-weight hoodie", decoration: "Embroidered", brand: "Stanley/Stella", model: "SASW035" },
   "15420651962653": { title: "Classic Under Armour men's polo", decoration: "Embroidered", brand: "Under Armour", model: "1370399" },
   "15420626960669": { title: "Classic crewneck sweatshirt", decoration: "Embroidered", brand: "Comfort Colors", model: "1466" },

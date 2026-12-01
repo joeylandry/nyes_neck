@@ -10,6 +10,9 @@ export type ProductDetails = { title: string; decoration: ProductDecoration; bra
  * shoppers.
  */
 export const productDetails: Record<string, ProductDetails> = {
+  "15589601968413": { title: "Nyes Neck Classic Navy Logo Fisherman Beanie", decoration: "Embroidered", brand: "Unbranded (Printful)", model: "Fisherman Beanie" },
+  "15589598626077": { title: "Nyes Neck Classic Fisherman Beanie", decoration: "Embroidered", brand: "Unbranded (Printful)", model: "Fisherman Beanie" },
+  "15589593776413": { title: "Nyes Neck Classic Navy Logo Beanie", decoration: "Embroidered", brand: "Yupoong", model: "1501KC" },
   "15589549441309": { title: "Nyes Neck Retro Pom-Pom Beanie", decoration: "Embroidered", brand: "Sportsman", model: "SP15" },
   "15589545312541": { title: "Nyes Neck Classic Pom-Pom Beanie", decoration: "Embroidered", brand: "Sportsman", model: "SP15" },
   "15589539053853": { title: "Nyes Neck Retro Beanie", decoration: "Embroidered", brand: "Yupoong", model: "1501KC" },

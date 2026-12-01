@@ -20,7 +20,16 @@ export function AnnouncementBanner() {
       data-site-header-offset
       className="fixed inset-x-0 top-0 z-[55] flex h-[var(--announcement-height)] items-center justify-center bg-[#183247] px-12 text-center text-[0.84rem] font-semibold leading-tight text-white shadow-sm md:text-[1.05rem]"
     >
-      <p>The Christmas season is here! Shop now for everyone on your list &amp; have a very Merry Christmas!</p>
+      <p>
+        <span className="md:hidden">
+          The Christmas season is here!
+          <br />
+          Shop now &amp; have a very Merry Christmas!
+        </span>
+        <span className="hidden md:inline">
+          The Christmas season is here! Shop now for everyone on your list &amp; have a very Merry Christmas!
+        </span>
+      </p>
       <button
         type="button"
         aria-label="Dismiss announcement"

@@ -22,6 +22,20 @@ export const HIDDEN_VARIANT_SKUS: ReadonlySet<string> = new Set([
   "7725255_19723", // Navy / L
 ]);
 
+/**
+ * Whole products removed from the storefront, matched by Shopify product ID.
+ * Nothing is deleted in Shopify or Printful; remove an entry here to bring the
+ * product back.
+ */
+export const HIDDEN_PRODUCT_IDS: ReadonlySet<string> = new Set([
+  "15420252913949", // Classic Under Armour hoodie (oversized logo)
+  "10388803911965", // Under Armour retro hoodie (oversized logo)
+]);
+
+export function isHiddenProduct(product: Pick<Product, "id" | "externalId">) {
+  return HIDDEN_PRODUCT_IDS.has(product.id) || Boolean(product.externalId && HIDDEN_PRODUCT_IDS.has(product.externalId));
+}
+
 export function isHiddenVariant(variant: Pick<ProductVariant, "sku">) {
   const sku = variant.sku?.trim();
   return Boolean(sku && HIDDEN_VARIANT_SKUS.has(sku));
@@ -80,12 +94,13 @@ export function isPurchasable(variant: ProductVariant) {
 
 /**
  * Cart lines (saved in the browser) whose variant can no longer be bought:
- * hidden, sold out in Shopify, or gone. Lines for products that did not load
+ * hidden (variant or whole product), sold out in Shopify, or gone. Lines for products that did not load
  * are left alone so a catalog outage never blocks checkout.
  */
 export function findUnavailableCartLines(products: Product[], lines: { id: string; productId: string }[]): string[] {
   const byId = new Map(products.flatMap((product) => [[product.id, product] as const, ...(product.externalId ? [[product.externalId, product] as const] : [])]));
   return lines.flatMap((line) => {
+    if (HIDDEN_PRODUCT_IDS.has(line.productId)) return [line.id];
     const product = byId.get(line.productId);
     if (!product) return [];
     const variant = product.variants.find((item) => item.id === line.id);

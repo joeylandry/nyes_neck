@@ -42,7 +42,6 @@ export const FAVORITE_PRODUCT_IDS: string[] = [
   "10316107022621", // Retro Under Armour men's polo
   "10337170555165", // Retro wine tumbler
 
-  "10388803911965", // Under Armour retro hoodie
   "10373051285789", // Retro baseball cap
   "15420443951389", // Classic youth lightweight hoodie
 ];

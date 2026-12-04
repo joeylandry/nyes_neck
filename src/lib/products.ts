@@ -6,7 +6,7 @@ import { isPersonPhoto, mergeSynchronizedProductImages } from "@/lib/productImag
 import { beaniesFirst } from "@/lib/collectionSections";
 import { collectionTileLabel } from "@/lib/shopLabels";
 import { productMatchesSlug } from "@/lib/productSlugs";
-import { applyVariantAvailability, mergeShopifyVariantState } from "@/lib/variantAvailability";
+import { applyVariantAvailability, isHiddenProduct, mergeShopifyVariantState } from "@/lib/variantAvailability";
 import { getSanityClient } from "@/sanity/client";
 import { sanityImageUrl } from "@/sanity/image";
 import type {
@@ -236,7 +236,7 @@ async function fetchSanityProducts(): Promise<Product[] | null> {
 export async function getProducts(): Promise<Product[]> {
   // Hidden SKUs and Shopify sold-out state are applied here, after every data
   // source, so no page, picker, or cart action can reach a hidden variant.
-  return beaniesFirst((await loadProducts()).map(applyVariantAvailability).map(withDecoration).map(withShortName));
+  return beaniesFirst((await loadProducts()).filter((product) => !isHiddenProduct(product)).map(applyVariantAvailability).map(withDecoration).map(withShortName));
 }
 
 /**

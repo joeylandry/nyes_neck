@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { ProductBackLink } from "@/components/shop/ProductBackLink";
 import { ProductDetails } from "@/components/shop/ProductDetails";
 import { ProductReel } from "@/components/shop/ProductReel";
 import { ShopBackLink } from "@/components/shop/ShopBackLink";
 import { findProductBySlug, getProductBySlug, getProducts, getShopCategories } from "@/lib/products";
-import { collectionPageLabel } from "@/lib/shopLabels";
+import { resolveBackLink } from "@/lib/backLink";
 
-type ProductPageProps = {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ from?: string | string[] }>;
-};
+type ProductPageProps = { params: Promise<{ slug: string }> };
 
-// The inventory changes independently of site deploys. Resolving this route at
-// request time keeps product-card links valid when Shopify adds a new product.
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Product pages are prerendered and served from the cache, then rebuilt in the
+// background at most every 5 minutes, so the inventory stays fresh without
+// rendering (and refetching the whole catalog) on every visit. A product added
+// after the last deploy is not in generateStaticParams; dynamicParams lets its
+// page render on its first visit and be cached from then on.
+export const revalidate = 300;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const products = await getProducts();
+  return products.map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -42,23 +49,14 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   };
 }
 
-export default async function ProductPage({ params, searchParams }: ProductPageProps) {
+export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const { from } = await searchParams;
   const [products, categories] = await Promise.all([getProducts(), getShopCategories()]);
   const product = findProductBySlug(products, slug);
   if (!product) redirect("/shop");
 
-  const source = typeof from === "string" ? from : undefined;
-  const sourceCategory = categories.find((category) => category.slug === source);
-  const fallbackCategory = categories.find((category) => category.slug === product.category);
-  const backCategory = sourceCategory ?? fallbackCategory;
-  const backHref = source === "shop" || !backCategory ? "/shop" : `/shop/category/${backCategory.slug}`;
-  const backLabel = source === "shop" || !backCategory
-    ? "Shop"
-    : backCategory.kind === "collection"
-      ? collectionPageLabel(backCategory.label)
-      : backCategory.label;
+  const backCategories = categories.map(({ slug, label, kind }) => ({ slug, label, kind }));
+  const defaultBackLink = resolveBackLink(backCategories, undefined, product.category);
   const relatedProducts = products.filter(
     (candidate) => candidate.id !== product.id
       && candidate.collections.some((collection) => product.collections.includes(collection)),
@@ -69,7 +67,9 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 md:px-6 md:py-14">
-      <ShopBackLink href={backHref} label={backLabel} />
+      <Suspense fallback={<ShopBackLink {...defaultBackLink} />}>
+        <ProductBackLink categories={backCategories} fallbackSlug={product.category} />
+      </Suspense>
 
       <ProductDetails key={product.id} product={product} />
 
